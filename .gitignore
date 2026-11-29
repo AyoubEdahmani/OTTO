@@ -1,0 +1,10 @@
+# Données et artefacts lourds : ne pas versionner
+*.jsonl
+*.parquet
+*.npy
+*.pkl
+*.model
+submission.csv
+otto_work/
+.ipynb_checkpoints/
+__pycache__/

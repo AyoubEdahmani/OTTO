@@ -1,0 +1,6 @@
+model,clicks,carts,orders,weighted
+Popularity (150k val),0.00843,0.00756,0.00687,0.00724
+Revisit recency (150k val),0.32794,0.31456,0.57856,0.47430
+Revisit weighted (150k val),0.32799,0.31531,0.58727,0.47975
+Revisit weighted (30k val),0.32898,0.31187,0.58625,0.47821
+XGB Ranker (30k val),0.50799,0.41132,0.65220,0.56551

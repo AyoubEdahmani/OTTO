@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1275" width="2400" height="1275" font-family="Helvetica, Arial, sans-serif"><rect width="2400" height="1275" fill="#f1f5f9"/><defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="15" refY="9" orient="auto"><path d="M0,1 L17,9 L0,17 z" fill="#475569"/></marker></defs><text x="1200" y="58" font-size="42" fill="#0f172a" text-anchor="middle" font-weight="700" >OTTO – Recommandation multi-objectifs : prédire clicks, carts et orders d'une session</text>
+<text x="1200" y="96" font-size="23" fill="#475569" text-anchor="middle" >Génération de candidats  →  ingénierie de variables  →  re-classement XGBoost (GPU)   |   Kaggle : Recall@20 pondéré = 0,578</text>
+<rect x="40" y="130" width="280" height="530" rx="16" fill="#fff" fill-opacity="1" stroke="#64748b" stroke-width="2.5"/>
+<path d="M40,146 a16,16 0 0 1 16,-16 h248 a16,16 0 0 1 16,16 v54 h-280 z" fill="#475569"/>
+<text x="180.0" y="174" font-size="26" fill="#fff" text-anchor="middle" font-weight="700" >ENTRÉE</text>
+<text x="180.0" y="230" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700" >Session tronquée</text>
+<rect x="90" y="248" width="180" height="36" rx="10" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.5"/>
+<text x="180" y="273" font-size="19" fill="#2563eb" text-anchor="middle" font-weight="700" >clic A</text>
+<rect x="90" y="292" width="180" height="36" rx="10" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.5"/>
+<text x="180" y="317" font-size="19" fill="#2563eb" text-anchor="middle" font-weight="700" >clic B</text>
+<rect x="90" y="336" width="180" height="36" rx="10" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="1.5"/>
+<text x="180" y="361" font-size="19" fill="#d97706" text-anchor="middle" font-weight="700" >panier B</text>
+<rect x="90" y="380" width="180" height="36" rx="10" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.5"/>
+<text x="180" y="405" font-size="19" fill="#2563eb" text-anchor="middle" font-weight="700" >clic C</text>
+<line x1="70" y1="430" x2="290" y2="430" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="180" y="460" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" >coupure : que va-t-il faire ensuite ?</text>
+<text x="180" y="502" font-size="15" fill="#64748b" text-anchor="middle" font-weight="700" >Données</text>
+<text x="180" y="530" font-size="19" fill="#1e293b" text-anchor="middle" >Train : 12,9 M sessions</text>
+<text x="180" y="558" font-size="19" fill="#1e293b" text-anchor="middle" >Test : 1,67 M sessions</text>
+<text x="180" y="586" font-size="19" fill="#1e293b" text-anchor="middle" >216,7 M événements</text>
+<text x="180" y="614" font-size="19" fill="#1e293b" text-anchor="middle" >1,86 M produits</text>
+<rect x="360" y="130" width="304" height="530" rx="16" fill="#fff" fill-opacity="1" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M360,146 a16,16 0 0 1 16,-16 h272 a16,16 0 0 1 16,16 v54 h-304 z" fill="#2563eb"/>
+<circle cx="394" cy="165" r="20" fill="#fff"/>
+<text x="394" y="173" font-size="24" fill="#2563eb" text-anchor="middle" font-weight="700" >1</text>
+<text x="426" y="174" font-size="26" fill="#fff" text-anchor="start" font-weight="700" >Prétraitement</text>
+<rect x="412.0" y="244" width="70" height="68" rx="8" fill="#fff" fill-opacity="1" stroke="#2563eb" stroke-width="2.5"/>
+<text x="447.0" y="284" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" >JSONL</text>
+<line x1="490.0" y1="278" x2="530.0" y2="278" stroke="#2563eb" stroke-width="3" marker-end="url(#a)"/>
+<ellipse cx="574.0" cy="256" rx="36" ry="11" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="2"/>
+<ellipse cx="574.0" cy="278" rx="36" ry="11" fill="#2563eb" fill-opacity="0.45" stroke="#2563eb" stroke-width="2"/>
+<ellipse cx="574.0" cy="300" rx="36" ry="11" fill="#2563eb" fill-opacity="0.65" stroke="#2563eb" stroke-width="2"/>
+<text x="574.0" y="332" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" >Parquet</text>
+<text x="380" y="366" font-size="19" fill="#1e293b" text-anchor="start" >JSONL → Parquet par blocs</text>
+<text x="380" y="392.22" font-size="19" fill="#1e293b" text-anchor="start" >de 500 000 sessions</text>
+<text x="380" y="418.44000000000005" font-size="19" fill="#1e293b" text-anchor="start" >types compacts int32 / int8</text>
+<rect x="374" y="462.94" width="276" height="67.06" rx="10" fill="#2563eb" fill-opacity="0.1" stroke="none" stroke-width="0"/>
+<text x="386" y="488.94" font-size="18.5" fill="#0f172a" text-anchor="start" font-weight="700" >216,7 M événements</text>
+<text x="386" y="514.47" font-size="18.5" fill="#0f172a" text-anchor="start" font-weight="700" >tiennent en 2,8 Go de RAM</text>
+<text x="380" y="560" font-size="13" fill="#64748b" text-anchor="start" font-weight="700" >TECHNOLOGIES</text>
+<rect x="380" y="574" width="75.76" height="30" rx="15" fill="#2563eb" fill-opacity="0.12" stroke="none" stroke-width="0"/>
+<rect x="380" y="574" width="75.76" height="30" rx="15" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+<text x="417.88" y="595" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" >Python</text>
+<rect x="463.76" y="574" width="75.76" height="30" rx="15" fill="#2563eb" fill-opacity="0.12" stroke="none" stroke-width="0"/>
+<rect x="463.76" y="574" width="75.76" height="30" rx="15" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+<text x="501.64" y="595" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" >orjson</text>
+<rect x="547.52" y="574" width="75.76" height="30" rx="15" fill="#2563eb" fill-opacity="0.12" stroke="none" stroke-width="0"/>
+<rect x="547.52" y="574" width="75.76" height="30" rx="15" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+<text x="585.4" y="595" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" >pandas</text>
+<rect x="380" y="612" width="84.72" height="30" rx="15" fill="#2563eb" fill-opacity="0.12" stroke="none" stroke-width="0"/>
+<rect x="380" y="612" width="84.72" height="30" rx="15" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+<text x="422.36" y="633" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" >PyArrow</text>
+<line x1="323" y1="395.0" x2="357" y2="395.0" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+<rect x="704" y="130" width="304" height="530" rx="16" fill="#fff" fill-opacity="1" stroke="#0891b2" stroke-width="2.5"/>
+<path d="M704,146 a16,16 0 0 1 16,-16 h272 a16,16 0 0 1 16,16 v54 h-304 z" fill="#0891b2"/>
+<circle cx="738" cy="165" r="20" fill="#fff"/>
+<text x="738" y="173" font-size="24" fill="#0891b2" text-anchor="middle" font-weight="700" >2</text>
+<text x="770" y="174" font-size="26" fill="#fff" text-anchor="start" font-weight="700" >Candidats</text>
+<line x1="856.0" y1="278" x2="786.0" y2="248" stroke="#0891b2" stroke-width="2.5" stroke-opacity="0.6"/>
+<line x1="856.0" y1="278" x2="926.0" y2="248" stroke="#0891b2" stroke-width="2.5" stroke-opacity="0.6"/>
+<line x1="856.0" y1="278" x2="796.0" y2="314" stroke="#0891b2" stroke-width="2.5" stroke-opacity="0.6"/>
+<line x1="856.0" y1="278" x2="916.0" y2="314" stroke="#0891b2" stroke-width="2.5" stroke-opacity="0.6"/>
+<line x1="856.0" y1="278" x2="856.0" y2="226" stroke="#0891b2" stroke-width="2.5" stroke-opacity="0.6"/>
+<line x1="856.0" y1="278" x2="856.0" y2="328" stroke="#0891b2" stroke-width="2.5" stroke-opacity="0.6"/>
+<circle cx="856.0" cy="278" r="18" fill="#0891b2" stroke="#0891b2" stroke-width="3"/>
+<circle cx="786.0" cy="248" r="11" fill="#fff" stroke="#0891b2" stroke-width="3"/>
+<circle cx="926.0" cy="248" r="11" fill="#fff" stroke="#0891b2" stroke-width="3"/>
+<circle cx="796.0" cy="314" r="11" fill="#fff" stroke="#0891b2" stroke-width="3"/>
+<circle cx="916.0" cy="314" r="11" fill="#fff" stroke="#0891b2" stroke-width="3"/>
+<circle cx="856.0" cy="226" r="11" fill="#fff" stroke="#0891b2" stroke-width="3"/>
+<circle cx="856.0" cy="328" r="11" fill="#fff" stroke="#0891b2" stroke-width="3"/>
+<text x="724" y="366" font-size="19" fill="#1e293b" text-anchor="start" >6 sources fusionnées :</text>
+<text x="724" y="392.22" font-size="19" fill="#1e293b" text-anchor="start" >revisit, co-visite ×3,</text>
+<text x="724" y="418.44000000000005" font-size="19" fill="#1e293b" text-anchor="start" >Word2Vec, popularité</text>
+<rect x="718" y="437.41" width="276" height="92.58999999999999" rx="10" fill="#0891b2" fill-opacity="0.1" stroke="none" stroke-width="0"/>
+<text x="730" y="463.41" font-size="18.5" fill="#0f172a" text-anchor="start" font-weight="700" >≈ 100 candidats / session</text>
+<text x="730" y="488.94" font-size="18.5" fill="#0f172a" text-anchor="start" font-weight="700" >· recall 0,60 · 0,51 ·</text>
+<text x="730" y="514.47" font-size="18.5" fill="#0f172a" text-anchor="start" font-weight="700" >0,73</text>
+<text x="724" y="560" font-size="13" fill="#64748b" text-anchor="start" font-weight="700" >TECHNOLOGIES</text>
+<rect x="724" y="574" width="75.76" height="30" rx="15" fill="#0891b2" fill-opacity="0.12" stroke="none" stroke-width="0"/>
+<rect x="724" y="574" width="75.76" height="30" rx="15" fill="none" stroke="#0891b2" stroke-width="1.5"/>
+<text x="761.88" y="595" font-size="16" fill="#0891b2" text-anchor="middle" font-weight="700" >pandas</text>
+<rect x="807.76" y="574" width="66.80000000000001" height="30" rx="15" fill="#0891b2" fill-opacity="0.12" stroke="none" stroke-width="0"/>
+<rect x="807.76" y="574" width="66.80000000000001" height="30" rx="15" fill="none" stroke="#0891b2" stroke-width="1.5"/>
+<text x="841.16" y="595" font-size="16" fill="#0891b2" text-anchor="middle" font-weight="700" >NumPy</text>
+<rect x="882.56" y="574" width="75.76" height="30" rx="15" fill="#0891b2" fill-opacity="0.12" stroke="none" stroke-width="0"/>
+<rect x="882.56" y="574" width="75.76" height="30" rx="15" fill="none" stroke="#0891b2" stroke-width="1.5"/>
+<text x="920.4399999999999" y="595" font-size="16" fill="#0891b2" text-anchor="middle" font-weight="700" >Gensim</text>
+<rect x="724" y="612" width="111.60000000000001" height="30" rx="15" fill="#0891b2" fill-opacity="0.12" stroke="none" stroke-width="0"/>
+<rect x="724" y="612" width="111.60000000000001" height="30" rx="15" fill="none" stroke="#0891b2" stroke-width="1.5"/>
+<text x="779.8" y="633" font-size="16" fill="#0891b2" text-anchor="middle" font-weight="700" >CuPy (GPU)</text>
+<line x1="667" y1="395.0" x2="701" y2="395.0" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+<rect x="1048" y="130" width="304" height="530" rx="16" fill="#fff" fill-opacity="1" stroke="#059669" stroke-width="2.5"/>
+<path d="M1048,146 a16,16 0 0 1 16,-16 h272 a16,16 0 0 1 16,16 v54 h-304 z" fill="#059669"/>
+<circle cx="1082" cy="165" r="20" fill="#fff"/>
+<text x="1082" y="173" font-size="24" fill="#059669" text-anchor="middle" font-weight="700" >3</text>
+<text x="1114" y="174" font-size="26" fill="#fff" text-anchor="start" font-weight="700" >Variables</text>
+<rect x="1110.0" y="228" width="27" height="22" rx="4" fill="#059669" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1141.0" y="228" width="27" height="22" rx="4" fill="#e2e8f0" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1172.0" y="228" width="27" height="22" rx="4" fill="#059669" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1203.0" y="228" width="27" height="22" rx="4" fill="#e2e8f0" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1234.0" y="228" width="27" height="22" rx="4" fill="#e2e8f0" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1265.0" y="228" width="27" height="22" rx="4" fill="#059669" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1110.0" y="254" width="27" height="22" rx="4" fill="#e2e8f0" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1141.0" y="254" width="27" height="22" rx="4" fill="#059669" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1172.0" y="254" width="27" height="22" rx="4" fill="#e2e8f0" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1203.0" y="254" width="27" height="22" rx="4" fill="#059669" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1234.0" y="254" width="27" height="22" rx="4" fill="#e2e8f0" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1265.0" y="254" width="27" height="22" rx="4" fill="#e2e8f0" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1110.0" y="280" width="27" height="22" rx="4" fill="#e2e8f0" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1141.0" y="280" width="27" height="22" rx="4" fill="#e2e8f0" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1172.0" y="280" width="27" height="22" rx="4" fill="#059669" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1203.0" y="280" width="27" height="22" rx="4" fill="#e2e8f0" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1234.0" y="280" width="27" height="22" rx="4" fill="#059669" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1265.0" y="280" width="27" height="22" rx="4" fill="#e2e8f0" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1110.0" y="306" width="27" height="22" rx="4" fill="#059669" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1141.0" y="306" width="27" height="22" rx="4" fill="#e2e8f0" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1172.0" y="306" width="27" height="22" rx="4" fill="#e2e8f0" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1203.0" y="306" width="27" height="22" rx="4" fill="#059669" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1234.0" y="306" width="27" height="22" rx="4" fill="#e2e8f0" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<rect x="1265.0" y="306" width="27" height="22" rx="4" fill="#059669" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<text x="1068" y="366" font-size="19" fill="#1e293b" text-anchor="start" >27 variables par couple</text>
+<text x="1068" y="392.22" font-size="19" fill="#1e293b" text-anchor="start" >(session, produit) :</text>
+<text x="1068" y="418.44000000000005" font-size="19" fill="#1e293b" text-anchor="start" >session, produit,</text>
+<text x="1068" y="444.6600000000001" font-size="19" fill="#1e293b" text-anchor="start" >interaction, rang, score</text>
+<rect x="1062" y="462.94" width="276" height="67.06" rx="10" fill="#059669" fill-opacity="0.1" stroke="none" stroke-width="0"/>
+<text x="1074" y="488.94" font-size="18.5" fill="#0f172a" text-anchor="start" font-weight="700" >Interaction : la plus</text>
+<text x="1074" y="514.47" font-size="18.5" fill="#0f172a" text-anchor="start" font-weight="700" >utile (−0,010 si retirée)</text>
+<text x="1068" y="560" font-size="13" fill="#64748b" text-anchor="start" font-weight="700" >TECHNOLOGIES</text>
+<rect x="1068" y="574" width="75.76" height="30" rx="15" fill="#059669" fill-opacity="0.12" stroke="none" stroke-width="0"/>
+<rect x="1068" y="574" width="75.76" height="30" rx="15" fill="none" stroke="#059669" stroke-width="1.5"/>
+<text x="1105.88" y="595" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" >pandas</text>
+<rect x="1151.76" y="574" width="66.80000000000001" height="30" rx="15" fill="#059669" fill-opacity="0.12" stroke="none" stroke-width="0"/>
+<rect x="1151.76" y="574" width="66.80000000000001" height="30" rx="15" fill="none" stroke="#059669" stroke-width="1.5"/>
+<text x="1185.16" y="595" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" >NumPy</text>
+<line x1="1011" y1="395.0" x2="1045" y2="395.0" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+<rect x="1392" y="130" width="304" height="530" rx="16" fill="#fff" fill-opacity="1" stroke="#d97706" stroke-width="2.5"/>
+<path d="M1392,146 a16,16 0 0 1 16,-16 h272 a16,16 0 0 1 16,16 v54 h-304 z" fill="#d97706"/>
+<circle cx="1426" cy="165" r="20" fill="#fff"/>
+<text x="1426" y="173" font-size="24" fill="#d97706" text-anchor="middle" font-weight="700" >4</text>
+<text x="1458" y="174" font-size="26" fill="#fff" text-anchor="start" font-weight="700" >Re-classement</text>
+<rect x="1464.0" y="230" width="150" height="26" rx="6" fill="#d97706" fill-opacity="1.0" stroke="none" stroke-width="0"/>
+<text x="1452.0" y="250" font-size="18" fill="#d97706" text-anchor="end" font-weight="700" >1</text>
+<rect x="1464.0" y="264" width="110" height="26" rx="6" fill="#d97706" fill-opacity="0.75" stroke="none" stroke-width="0"/>
+<text x="1452.0" y="284" font-size="18" fill="#d97706" text-anchor="end" font-weight="700" >2</text>
+<rect x="1464.0" y="298" width="70" height="26" rx="6" fill="#d97706" fill-opacity="0.5" stroke="none" stroke-width="0"/>
+<text x="1452.0" y="318" font-size="18" fill="#d97706" text-anchor="end" font-weight="700" >3</text>
+<path d="M1624.0,228 l7,15 16,2 -12,11 3,16 -14,-8 -14,8 3,-16 -12,-11 16,-2z" fill="#d97706"/>
+<text x="1412" y="366" font-size="19" fill="#1e293b" text-anchor="start" >3 XGBRanker</text>
+<text x="1412" y="392.22" font-size="19" fill="#1e293b" text-anchor="start" >(rank:pairwise), un par</text>
+<text x="1412" y="418.44000000000005" font-size="19" fill="#1e293b" text-anchor="start" >type</text>
+<text x="1412" y="444.6600000000001" font-size="19" fill="#1e293b" text-anchor="start" >arrêt précoce sur NDCG@20</text>
+<rect x="1406" y="462.94" width="276" height="67.06" rx="10" fill="#d97706" fill-opacity="0.1" stroke="none" stroke-width="0"/>
+<text x="1418" y="488.94" font-size="18.5" fill="#0f172a" text-anchor="start" font-weight="700" >Revisit 0,478 → XGBoost</text>
+<text x="1418" y="514.47" font-size="18.5" fill="#0f172a" text-anchor="start" font-weight="700" >0,566 (+18 %)</text>
+<text x="1412" y="560" font-size="13" fill="#64748b" text-anchor="start" font-weight="700" >TECHNOLOGIES</text>
+<rect x="1412" y="574" width="84.72" height="30" rx="15" fill="#d97706" fill-opacity="0.12" stroke="none" stroke-width="0"/>
+<rect x="1412" y="574" width="84.72" height="30" rx="15" fill="none" stroke="#d97706" stroke-width="1.5"/>
+<text x="1454.36" y="595" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" >XGBoost</text>
+<rect x="1504.72" y="574" width="111.60000000000001" height="30" rx="15" fill="#d97706" fill-opacity="0.12" stroke="none" stroke-width="0"/>
+<rect x="1504.72" y="574" width="111.60000000000001" height="30" rx="15" fill="none" stroke="#d97706" stroke-width="1.5"/>
+<text x="1560.52" y="595" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700" >CUDA (GPU)</text>
+<line x1="1355" y1="395.0" x2="1389" y2="395.0" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+<rect x="1736" y="130" width="304" height="530" rx="16" fill="#fff" fill-opacity="1" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M1736,146 a16,16 0 0 1 16,-16 h272 a16,16 0 0 1 16,16 v54 h-304 z" fill="#dc2626"/>
+<circle cx="1770" cy="165" r="20" fill="#fff"/>
+<text x="1770" y="173" font-size="24" fill="#dc2626" text-anchor="middle" font-weight="700" >5</text>
+<text x="1802" y="174" font-size="26" fill="#fff" text-anchor="start" font-weight="700" >Soumission</text>
+<rect x="1798.0" y="226" width="100" height="108" rx="8" fill="#fff" fill-opacity="1" stroke="#dc2626" stroke-width="2.5"/>
+<line x1="1812.0" y1="248" x2="1886.0" y2="248" stroke="#dc2626" stroke-width="3" stroke-opacity="0.5"/>
+<line x1="1812.0" y1="270" x2="1886.0" y2="270" stroke="#dc2626" stroke-width="3" stroke-opacity="0.5"/>
+<line x1="1812.0" y1="292" x2="1886.0" y2="292" stroke="#dc2626" stroke-width="3" stroke-opacity="0.5"/>
+<line x1="1812.0" y1="314" x2="1886.0" y2="314" stroke="#dc2626" stroke-width="3" stroke-opacity="0.5"/>
+<circle cx="1950.0" cy="288" r="30" fill="#dc2626"/><path d="M1936.0,288 l10,11 l18,-22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1756" y="366" font-size="19" fill="#1e293b" text-anchor="start" >Co-visites refaites sur</text>
+<text x="1756" y="392.22" font-size="19" fill="#1e293b" text-anchor="start" >train + test</text>
+<text x="1756" y="418.44000000000005" font-size="19" fill="#1e293b" text-anchor="start" >Top-20 par session et par</text>
+<text x="1756" y="444.6600000000001" font-size="19" fill="#1e293b" text-anchor="start" >type</text>
+<rect x="1750" y="462.94" width="276" height="67.06" rx="10" fill="#dc2626" fill-opacity="0.1" stroke="none" stroke-width="0"/>
+<text x="1762" y="488.94" font-size="18.5" fill="#0f172a" text-anchor="start" font-weight="700" >5 015 409 lignes · 1 671</text>
+<text x="1762" y="514.47" font-size="18.5" fill="#0f172a" text-anchor="start" font-weight="700" >803 sessions</text>
+<text x="1756" y="560" font-size="13" fill="#64748b" text-anchor="start" font-weight="700" >TECHNOLOGIES</text>
+<rect x="1756" y="574" width="75.76" height="30" rx="15" fill="#dc2626" fill-opacity="0.12" stroke="none" stroke-width="0"/>
+<rect x="1756" y="574" width="75.76" height="30" rx="15" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+<text x="1793.88" y="595" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" >pandas</text>
+<rect x="1839.76" y="574" width="75.76" height="30" rx="15" fill="#dc2626" fill-opacity="0.12" stroke="none" stroke-width="0"/>
+<rect x="1839.76" y="574" width="75.76" height="30" rx="15" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+<text x="1877.64" y="595" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" >pickle</text>
+<rect x="1923.52" y="574" width="48.88" height="30" rx="15" fill="#dc2626" fill-opacity="0.12" stroke="none" stroke-width="0"/>
+<rect x="1923.52" y="574" width="48.88" height="30" rx="15" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+<text x="1947.96" y="595" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" >CSV</text>
+<line x1="1699" y1="395.0" x2="1733" y2="395.0" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+<line x1="2043" y1="395.0" x2="2077" y2="395.0" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+<rect x="2080" y="130" width="280" height="530" rx="16" fill="#fff" fill-opacity="1" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M2080,146 a16,16 0 0 1 16,-16 h248 a16,16 0 0 1 16,16 v54 h-280 z" fill="#0f172a"/>
+<text x="2220" y="174" font-size="26" fill="#fff" text-anchor="middle" font-weight="700" >SORTIE</text>
+<text x="2220" y="230" font-size="21" fill="#0f172a" text-anchor="middle" font-weight="700" >20 produits par type</text>
+<rect x="2100" y="250" width="240" height="50" rx="10" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.5"/>
+<text x="2116" y="282" font-size="22" fill="#2563eb" text-anchor="start" font-weight="700" >clicks</text>
+<text x="2324" y="282" font-size="17" fill="#2563eb" text-anchor="end" font-weight="700" >poids 0,10</text>
+<rect x="2100" y="312" width="240" height="50" rx="10" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="1.5"/>
+<text x="2116" y="344" font-size="22" fill="#d97706" text-anchor="start" font-weight="700" >carts</text>
+<text x="2324" y="344" font-size="17" fill="#d97706" text-anchor="end" font-weight="700" >poids 0,30</text>
+<rect x="2100" y="374" width="240" height="50" rx="10" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<text x="2116" y="406" font-size="22" fill="#dc2626" text-anchor="start" font-weight="700" >orders</text>
+<text x="2324" y="406" font-size="17" fill="#dc2626" text-anchor="end" font-weight="700" >poids 0,60</text>
+<text x="2220" y="470" font-size="19" fill="#475569" text-anchor="middle" >Recall@20 pondéré</text>
+<text x="2220" y="535" font-size="64" fill="#047857" text-anchor="middle" font-weight="700" >0,578</text>
+<text x="2220" y="570" font-size="16" fill="#475569" text-anchor="middle" >score Kaggle public 0,57861</text>
+<text x="2220" y="592" font-size="16" fill="#475569" text-anchor="middle" >privé 0,57816</text>
+<polygon points="40,705.0 820,730.0 820,830.0 40,855.0" fill="#bfdbfe" stroke="#fff" stroke-width="3"/>
+<polygon points="820,730.0 1600,752.0 1600,808.0 820,830.0" fill="#99f6e4" stroke="#fff" stroke-width="3"/>
+<polygon points="1600,752.0 2360,766.0 2360,794.0 1600,808.0" fill="#fde68a" stroke="#fff" stroke-width="3"/>
+<text x="70" y="790" font-size="34" fill="#0f172a" text-anchor="start" font-weight="700" >1,86 M produits</text>
+<text x="850" y="790" font-size="30" fill="#0f172a" text-anchor="start" font-weight="700" >≈ 100 candidats par session</text>
+<text x="1630" y="790" font-size="26" fill="#0f172a" text-anchor="start" font-weight="700" >Top-20</text>
+<text x="850" y="862" font-size="19" fill="#334155" text-anchor="start" font-weight="700" >après génération de candidats : recall 0,60 (clicks) · 0,51 (carts) · 0,73 (orders)</text>
+<text x="1630" y="862" font-size="19" fill="#334155" text-anchor="start" font-weight="700" >après re-classement : recall 0,51 · 0,41 · 0,65</text>
+<text x="70" y="862" font-size="19" fill="#334155" text-anchor="start" font-weight="700" >entrée du système</text>
+<rect x="40" y="900" width="800" height="345" rx="16" fill="#fff" fill-opacity="1" stroke="#cbd5e1" stroke-width="2"/>
+<text x="64" y="942" font-size="24" fill="#0f172a" text-anchor="start" font-weight="700" >Validation temporelle (sans fuite)</text>
+<rect x="64" y="978" width="564.0" height="58" rx="8" fill="#2563eb" fill-opacity="0.85" stroke="none" stroke-width="0"/>
+<text x="346.0" y="1014" font-size="21" fill="#fff" text-anchor="middle" font-weight="700" >Historique · 21 jours</text>
+<rect x="628.0" y="978" width="188.0" height="58" rx="8" fill="#7c3aed" fill-opacity="0.95" stroke="none" stroke-width="0"/>
+<text x="695.68" y="1014" font-size="21" fill="#fff" text-anchor="middle" font-weight="700" >7 jours</text>
+<line x1="774.64" y1="970" x2="774.64" y2="1044" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="64" y="1062" font-size="16" fill="#64748b" text-anchor="start" >31 juil.</text>
+<text x="628.0" y="1062" font-size="16" fill="#64748b" text-anchor="middle" >21 août</text>
+<text x="816" y="1062" font-size="16" fill="#64748b" text-anchor="end" >28 août</text>
+<text x="64" y="1100" font-size="18.5" fill="#1e293b" text-anchor="start" >• Historique (164 M événements) : construit co-visites, Word2Vec et popularité</text>
+<text x="64" y="1129.53" font-size="18.5" fill="#1e293b" text-anchor="start" >• 150 000 sessions des 7 derniers jours, coupées au hasard : entrée / cible</text>
+<text x="64" y="1159.06" font-size="18.5" fill="#1e293b" text-anchor="start" >• 120 000 sessions entraînent le ranker, 30 000 le valident</text>
+<rect x="880" y="900" width="760" height="345" rx="16" fill="#fff" fill-opacity="1" stroke="#cbd5e1" stroke-width="2"/>
+<text x="904" y="942" font-size="24" fill="#0f172a" text-anchor="start" font-weight="700" >Résultats – Recall@20 pondéré</text>
+<text x="904" y="992" font-size="19" fill="#1e293b" text-anchor="start" >Popularité</text>
+<rect x="1120" y="968" width="5.04" height="32" rx="5" fill="#94a3b8" fill-opacity="1" stroke="none" stroke-width="0"/>
+<text x="1137.04" y="993" font-size="19" fill="#0f172a" text-anchor="start" font-weight="700" >0.0072</text>
+<text x="904" y="1039" font-size="19" fill="#1e293b" text-anchor="start" >Revisit pondéré</text>
+<rect x="1120" y="1015" width="334.74" height="32" rx="5" fill="#60a5fa" fill-opacity="1" stroke="none" stroke-width="0"/>
+<text x="1466.74" y="1040" font-size="19" fill="#0f172a" text-anchor="start" font-weight="700" >0.4782</text>
+<text x="904" y="1086" font-size="19" fill="#1e293b" text-anchor="start" >XGBoost (validation)</text>
+<rect x="1120" y="1062" width="395.85" height="32" rx="5" fill="#2563eb" fill-opacity="1" stroke="none" stroke-width="0"/>
+<text x="1527.85" y="1087" font-size="19" fill="#0f172a" text-anchor="start" font-weight="700" >0.5655</text>
+<text x="904" y="1133" font-size="19" fill="#1e293b" text-anchor="start" >Kaggle public</text>
+<rect x="1120" y="1109" width="405.027" height="32" rx="5" fill="#059669" fill-opacity="1" stroke="none" stroke-width="0"/>
+<text x="1537.027" y="1134" font-size="19" fill="#0f172a" text-anchor="start" font-weight="700" >0.57861</text>
+<text x="904" y="1180" font-size="19" fill="#1e293b" text-anchor="start" >Kaggle privé</text>
+<rect x="1120" y="1156" width="404.712" height="32" rx="5" fill="#047857" fill-opacity="1" stroke="none" stroke-width="0"/>
+<text x="1536.712" y="1181" font-size="19" fill="#0f172a" text-anchor="start" font-weight="700" >0.57816</text>
+<text x="904" y="1227" font-size="14.5" fill="#64748b" text-anchor="start" >Validation locale : 30 000 sessions (Popularité : 150 000)</text>
+<rect x="1680" y="900" width="680" height="345" rx="16" fill="#fff" fill-opacity="1" stroke="#cbd5e1" stroke-width="2"/>
+<text x="1704" y="942" font-size="24" fill="#0f172a" text-anchor="start" font-weight="700" >Environnement &amp; points clés</text>
+<circle cx="1714" cy="974" r="5" fill="#0891b2"/>
+<text x="1732" y="980" font-size="18.5" fill="#1e293b" text-anchor="start" >Notebook Kaggle · GPU Tesla T4 · RAM 33,7 Go</text>
+<circle cx="1714" cy="1006.53" r="5" fill="#0891b2"/>
+<text x="1732" y="1012.53" font-size="18.5" fill="#1e293b" text-anchor="start" >Exécution complète ≈ 11 h 30 (co-visites ≈ 2,6 h, Word2Vec ≈ 21</text>
+<text x="1732" y="1038.06" font-size="18.5" fill="#1e293b" text-anchor="start" >min, inférence ≈ 76 min)</text>
+<circle cx="1714" cy="1064.59" r="5" fill="#0891b2"/>
+<text x="1732" y="1070.59" font-size="18.5" fill="#1e293b" text-anchor="start" >Le comportement de la session est le signal principal (Revisit</text>
+<text x="1732" y="1096.12" font-size="18.5" fill="#1e293b" text-anchor="start" >seul : 0,478)</text>
+<circle cx="1714" cy="1122.6499999999999" r="5" fill="#0891b2"/>
+<text x="1732" y="1128.6499999999999" font-size="18.5" fill="#1e293b" text-anchor="start" >Le re-classement apporte le gain décisif : +0,087</text>
+<circle cx="1714" cy="1155.1799999999998" r="5" fill="#0891b2"/>
+<text x="1732" y="1161.1799999999998" font-size="18.5" fill="#1e293b" text-anchor="start" >Score local 0,5655 ≈ score Kaggle 0,578 : validation fiable</text></svg>

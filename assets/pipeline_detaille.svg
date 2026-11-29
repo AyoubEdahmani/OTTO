@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 2039" width="2000" height="2039" font-family="Helvetica, Arial, sans-serif">
+<rect width="2000" height="2039" fill="#f1f5f9"/>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,1 L15,8 L0,15 z" fill="#475569"/></marker></defs>
+<text x="1000" y="52" font-size="36" fill="#0f172a" text-anchor="middle" font-weight="700">OTTO – Système de recommandation multi-objectifs</text>
+<text x="1000" y="84" font-size="18" fill="#475569" text-anchor="middle">Génération de candidats  →  ingénierie de variables  →  re-classement XGBoost   |   Kaggle : Recall@20 pondéré = 0,57816 (privé)</text>
+<rect x="40" y="108" width="560" height="190" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="62" y="142" font-size="13" fill="#475569" text-anchor="start" font-weight="700">LE PROBLÈME</text>
+<text x="62" y="174" font-size="16" fill="#1e293b" text-anchor="start">Un client navigue sur OTTO (premier site e-commerce allemand).</text>
+<text x="62" y="196.72" font-size="16" fill="#1e293b" text-anchor="start">On ne voit que le début de sa session. Il faut prédire la suite</text>
+<text x="62" y="219.44" font-size="16" fill="#1e293b" text-anchor="start">: ce qu'il va cliquer, mettre au panier et commander, en</text>
+<text x="62" y="242.16" font-size="16" fill="#1e293b" text-anchor="start">proposant 20 produits pour chacun des 3 types.</text>
+<rect x="640" y="108" width="760" height="190" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="662" y="142" font-size="13" fill="#475569" text-anchor="start" font-weight="700">EXEMPLE : UNE SESSION TRONQUÉE</text>
+<rect x="662" y="164" width="106" height="44" rx="10" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.5"/>
+<text x="715" y="192" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700">clic A</text>
+<rect x="778" y="164" width="106" height="44" rx="10" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.5"/>
+<text x="831" y="192" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700">clic B</text>
+<rect x="894" y="164" width="106" height="44" rx="10" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="1.5"/>
+<text x="947" y="192" font-size="16" fill="#d97706" text-anchor="middle" font-weight="700">panier B</text>
+<rect x="1010" y="164" width="106" height="44" rx="10" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.5"/>
+<text x="1063" y="192" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700">clic C</text>
+<text x="662" y="236" font-size="14" fill="#475569" text-anchor="start">Entrée connue : A, B, C sont des produits</text>
+<line x1="1137" y1="154" x2="1137" y2="220" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="1137" y="238" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700">coupure</text>
+<line x1="1152" y1="186" x2="1180" y2="186" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1188" y="158" width="198" height="32" rx="8" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.5"/>
+<text x="1287" y="179" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">clicks : le prochain clic</text>
+<rect x="1188" y="198" width="198" height="32" rx="8" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="1.5"/>
+<text x="1287" y="219" font-size="12.5" fill="#d97706" text-anchor="middle" font-weight="700">carts : tous les ajouts</text>
+<rect x="1188" y="238" width="198" height="32" rx="8" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.5"/>
+<text x="1287" y="259" font-size="12.5" fill="#dc2626" text-anchor="middle" font-weight="700">orders : toutes les commandes</text>
+<text x="662" y="268" font-size="14" fill="#475569" text-anchor="start">À prédire : 20 produits par type et par session</text>
+<rect x="1440" y="108" width="520" height="190" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="1462" y="142" font-size="13" fill="#475569" text-anchor="start" font-weight="700">LA MÉTRIQUE</text>
+<text x="1462" y="174" font-size="16" fill="#1e293b" text-anchor="start" font-weight="700">Recall@20 pondéré :</text>
+<text x="1462" y="198.72" font-size="17" fill="#0f172a" text-anchor="start" font-weight="700">0,10 × clicks + 0,30 × carts + 0,60 × orders</text>
+<text x="1462" y="230.86" font-size="15.5" fill="#1e293b" text-anchor="start">Les commandes comptent le plus. Défi : 1,86 M de produits,</text>
+<text x="1462" y="252.87" font-size="15.5" fill="#1e293b" text-anchor="start">12,9 M de sessions d'entraînement.</text>
+<rect x="40" y="326" width="600" height="536.22" rx="16" fill="#fff" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M40,342 a16,16 0 0 1 16,-16 h568 a16,16 0 0 1 16,16 v64 h-600 z" fill="#2563eb"/>
+<circle cx="76" cy="366" r="20" fill="#fff"/>
+<text x="76" y="373" font-size="22" fill="#2563eb" text-anchor="middle" font-weight="700">1</text>
+<text x="108" y="362" font-size="22" fill="#fff" text-anchor="start" font-weight="700">Données &amp; préparation</text>
+<text x="108" y="386" font-size="14.5" fill="#e2e8f0" text-anchor="start">Rendre 11,9 Go exploitables</text>
+<text x="62" y="430" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">QUOI ?</text>
+<text x="62" y="449.72" font-size="17.5" fill="#1e293b" text-anchor="start">Train : 12,9 M sessions, 216,7 M événements (89,9 % clics, 7,8</text>
+<text x="62" y="474.57000000000005" font-size="17.5" fill="#1e293b" text-anchor="start">% paniers, 2,3 % commandes). Test : 1,67 M sessions tronquées.</text>
+<text x="62" y="507.4200000000001" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">COMMENT ?</text>
+<text x="62" y="527.1400000000001" font-size="17.5" fill="#1e293b" text-anchor="start">Conversion JSONL → Parquet par blocs de 500 000 sessions, types</text>
+<text x="62" y="551.9900000000001" font-size="17.5" fill="#1e293b" text-anchor="start">compacts (int32 / int8), horodatage en secondes.</text>
+<text x="62" y="584.8400000000001" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">POURQUOI ?</text>
+<text x="62" y="604.5600000000002" font-size="17.5" fill="#1e293b" text-anchor="start">Les fichiers bruts ne tiennent pas en mémoire. Après</text>
+<text x="62" y="629.4100000000002" font-size="17.5" fill="#1e293b" text-anchor="start">conversion, tout le train fait 2,8 Go en RAM.</text>
+<rect x="56" y="806.21" width="568" height="40.01" rx="10" fill="#2563eb" fill-opacity="0.10"/>
+<text x="70" y="830.21" font-size="15.5" fill="#0f172a" text-anchor="start" font-weight="700">Clé : 12,9 M sessions · 1,86 M produits · 3 types d'événements</text>
+<line x1="644" y1="594.11" x2="696" y2="594.11" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+<rect x="700" y="326" width="600" height="536.22" rx="16" fill="#fff" stroke="#7c3aed" stroke-width="2.5"/>
+<path d="M700,342 a16,16 0 0 1 16,-16 h568 a16,16 0 0 1 16,16 v64 h-600 z" fill="#7c3aed"/>
+<circle cx="736" cy="366" r="20" fill="#fff"/>
+<text x="736" y="373" font-size="22" fill="#7c3aed" text-anchor="middle" font-weight="700">2</text>
+<text x="768" y="362" font-size="22" fill="#fff" text-anchor="start" font-weight="700">Validation locale</text>
+<text x="768" y="386" font-size="14.5" fill="#e2e8f0" text-anchor="start">Simuler le test pour mesurer sans tricher</text>
+<text x="722" y="430" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">QUOI ?</text>
+<text x="722" y="449.72" font-size="17.5" fill="#1e293b" text-anchor="start">Le test est une session coupée dont on cache la suite. On</text>
+<text x="722" y="474.57000000000005" font-size="17.5" fill="#1e293b" text-anchor="start">reproduit exactement cela sur nos données.</text>
+<text x="722" y="507.4200000000001" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">COMMENT ?</text>
+<text x="722" y="527.1400000000001" font-size="17.5" fill="#1e293b" text-anchor="start">150 000 sessions tirées dans les 7 derniers jours du train,</text>
+<text x="722" y="551.9900000000001" font-size="17.5" fill="#1e293b" text-anchor="start">coupure aléatoire : avant = entrée, après = cible. Toutes les</text>
+<text x="722" y="576.8400000000001" font-size="17.5" fill="#1e293b" text-anchor="start">statistiques (co-visites, popularité) sont calculées uniquement</text>
+<text x="722" y="601.6900000000002" font-size="17.5" fill="#1e293b" text-anchor="start">sur les 7 jours précédents.</text>
+<text x="722" y="634.5400000000002" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">POURQUOI ?</text>
+<text x="722" y="654.2600000000002" font-size="17.5" fill="#1e293b" text-anchor="start">Évite les fuites temporelles : le score local doit refléter le</text>
+<text x="722" y="679.1100000000002" font-size="17.5" fill="#1e293b" text-anchor="start">score réel.</text>
+<rect x="716" y="806.21" width="568" height="40.01" rx="10" fill="#7c3aed" fill-opacity="0.10"/>
+<text x="730" y="830.21" font-size="15.5" fill="#0f172a" text-anchor="start" font-weight="700">Clé : score local 0,5655 ≈ score Kaggle 0,578 → validation fiable</text>
+<line x1="1304" y1="594.11" x2="1356" y2="594.11" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+<rect x="1360" y="326" width="600" height="536.22" rx="16" fill="#fff" stroke="#0891b2" stroke-width="2.5"/>
+<path d="M1360,342 a16,16 0 0 1 16,-16 h568 a16,16 0 0 1 16,16 v64 h-600 z" fill="#0891b2"/>
+<circle cx="1396" cy="366" r="20" fill="#fff"/>
+<text x="1396" y="373" font-size="22" fill="#0891b2" text-anchor="middle" font-weight="700">3</text>
+<text x="1428" y="362" font-size="22" fill="#fff" text-anchor="start" font-weight="700">Génération de candidats</text>
+<text x="1428" y="386" font-size="14.5" fill="#e2e8f0" text-anchor="start">Réduire 1,86 M produits à ~100 par session</text>
+<text x="1382" y="430" font-size="13" fill="#0891b2" text-anchor="start" font-weight="700">QUOI ?</text>
+<text x="1382" y="449.72" font-size="17.5" fill="#1e293b" text-anchor="start">Impossible de noter tous les produits : 6 sources proposent des</text>
+<text x="1382" y="474.57000000000005" font-size="17.5" fill="#1e293b" text-anchor="start">candidats, fusionnés (doublons retirés) en 100 par session.</text>
+<text x="1382" y="507.4200000000001" font-size="13" fill="#0891b2" text-anchor="start" font-weight="700">LES 6 SOURCES</text>
+<circle cx="1387" cy="522.1400000000001" r="3" fill="#0891b2"/>
+<text x="1400" y="527.1400000000001" font-size="17.5" fill="#1e293b"><tspan font-weight="700" fill="#0891b2">Revisit</tspan> — produits déjà vus dans la session (très fort pour</text>
+<text x="1400" y="551.9900000000001" font-size="17.5" fill="#1e293b" text-anchor="start">les commandes)</text>
+<circle cx="1387" cy="574.8400000000001" r="3" fill="#0891b2"/>
+<text x="1400" y="579.8400000000001" font-size="17.5" fill="#1e293b"><tspan font-weight="700" fill="#0891b2">Co-visite « temps »</tspan> — produits vus ensemble ; les paires</text>
+<text x="1400" y="604.6900000000002" font-size="17.5" fill="#1e293b" text-anchor="start">récentes pèsent plus</text>
+<circle cx="1387" cy="627.5400000000002" r="3" fill="#0891b2"/>
+<text x="1400" y="632.5400000000002" font-size="17.5" fill="#1e293b"><tspan font-weight="700" fill="#0891b2">Co-visite « type »</tspan> — pondère clic 1, panier 6, commande 3</text>
+<circle cx="1387" cy="655.3900000000002" r="3" fill="#0891b2"/>
+<text x="1400" y="660.3900000000002" font-size="17.5" fill="#1e293b"><tspan font-weight="700" fill="#0891b2">Co-visite « achats »</tspan> — paniers/commandes sur 14 jours</text>
+<circle cx="1387" cy="683.2400000000002" r="3" fill="#0891b2"/>
+<text x="1400" y="688.2400000000002" font-size="17.5" fill="#1e293b"><tspan font-weight="700" fill="#0891b2">Word2Vec</tspan> — voisins sémantiques (32 dimensions, GPU)</text>
+<circle cx="1387" cy="711.0900000000003" r="3" fill="#0891b2"/>
+<text x="1400" y="716.0900000000003" font-size="17.5" fill="#1e293b"><tspan font-weight="700" fill="#0891b2">Popularité</tspan> — filet de sécurité</text>
+<rect x="1376" y="784.2" width="568" height="62.019999999999996" rx="10" fill="#0891b2" fill-opacity="0.10"/>
+<text x="1390" y="808.2" font-size="15.5" fill="#0f172a" text-anchor="start" font-weight="700">Clé : le recall des candidats monte à 0,60 (clicks), 0,51 (carts),</text>
+<text x="1390" y="830.21" font-size="15.5" fill="#0f172a" text-anchor="start" font-weight="700">0,73 (orders)</text>
+<rect x="40" y="922.22" width="600" height="667.47" rx="16" fill="#fff" stroke="#059669" stroke-width="2.5"/>
+<path d="M40,938.22 a16,16 0 0 1 16,-16 h568 a16,16 0 0 1 16,16 v64 h-600 z" fill="#059669"/>
+<circle cx="76" cy="962.22" r="20" fill="#fff"/>
+<text x="76" y="969.22" font-size="22" fill="#059669" text-anchor="middle" font-weight="700">4</text>
+<text x="108" y="958.22" font-size="22" fill="#fff" text-anchor="start" font-weight="700">Ingénierie de variables</text>
+<text x="108" y="982.22" font-size="14.5" fill="#e2e8f0" text-anchor="start">27 variables par couple (session, candidat)</text>
+<text x="62" y="1026.22" font-size="13" fill="#059669" text-anchor="start" font-weight="700">QUOI ?</text>
+<text x="62" y="1045.94" font-size="17.5" fill="#1e293b" text-anchor="start">Chaque candidat est décrit par des signaux que le ranker peut</text>
+<text x="62" y="1070.79" font-size="17.5" fill="#1e293b" text-anchor="start">comparer.</text>
+<text x="62" y="1103.6399999999999" font-size="13" fill="#059669" text-anchor="start" font-weight="700">LES 5 GROUPES</text>
+<circle cx="67" cy="1118.36" r="3" fill="#059669"/>
+<text x="80" y="1123.36" font-size="17.5" fill="#1e293b"><tspan font-weight="700" fill="#059669">Session (6)</tspan> — longueur, nb de clics / paniers / commandes,</text>
+<text x="80" y="1148.2099999999998" font-size="17.5" fill="#1e293b" text-anchor="start">dernier type</text>
+<circle cx="67" cy="1171.0599999999997" r="3" fill="#059669"/>
+<text x="80" y="1176.0599999999997" font-size="17.5" fill="#1e293b"><tspan font-weight="700" fill="#059669">Produit (6)</tspan> — popularité (log) et taux de conversion</text>
+<text x="80" y="1200.9099999999996" font-size="17.5" fill="#1e293b" text-anchor="start">clic→panier→commande</text>
+<circle cx="67" cy="1223.7599999999995" r="3" fill="#059669"/>
+<text x="80" y="1228.7599999999995" font-size="17.5" fill="#1e293b"><tspan font-weight="700" fill="#059669">Interaction (4)</tspan> — combien de fois ce produit a été vu /</text>
+<text x="80" y="1253.6099999999994" font-size="17.5" fill="#1e293b" text-anchor="start">ajouté / commandé dans la session, distance depuis la</text>
+<text x="80" y="1278.4599999999994" font-size="17.5" fill="#1e293b" text-anchor="start">dernière vue</text>
+<circle cx="67" cy="1301.3099999999993" r="3" fill="#059669"/>
+<text x="80" y="1306.3099999999993" font-size="17.5" fill="#1e293b"><tspan font-weight="700" fill="#059669">Rang par source (6)</tspan> — position dans chaque source</text>
+<circle cx="67" cy="1329.1599999999992" r="3" fill="#059669"/>
+<text x="80" y="1334.1599999999992" font-size="17.5" fill="#1e293b"><tspan font-weight="700" fill="#059669">Score des sources (5)</tspan> — score de co-visite / Word2Vec, nb de</text>
+<text x="80" y="1359.009999999999" font-size="17.5" fill="#1e293b" text-anchor="start">sources</text>
+<text x="62" y="1394.859999999999" font-size="13" fill="#059669" text-anchor="start" font-weight="700">POURQUOI ?</text>
+<text x="62" y="1414.579999999999" font-size="17.5" fill="#1e293b" text-anchor="start">Un même produit a des chances très différentes selon la</text>
+<text x="62" y="1439.429999999999" font-size="17.5" fill="#1e293b" text-anchor="start">session.</text>
+<rect x="56" y="1511.67" width="568" height="62.019999999999996" rx="10" fill="#059669" fill-opacity="0.10"/>
+<text x="70" y="1535.67" font-size="15.5" fill="#0f172a" text-anchor="start" font-weight="700">Clé : sans les variables d'interaction, le score chute de 0,010 (la</text>
+<text x="70" y="1557.68" font-size="15.5" fill="#0f172a" text-anchor="start" font-weight="700">plus utile)</text>
+<line x1="644" y1="1255.955" x2="696" y2="1255.955" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+<rect x="700" y="922.22" width="600" height="667.47" rx="16" fill="#fff" stroke="#d97706" stroke-width="2.5"/>
+<path d="M700,938.22 a16,16 0 0 1 16,-16 h568 a16,16 0 0 1 16,16 v64 h-600 z" fill="#d97706"/>
+<circle cx="736" cy="962.22" r="20" fill="#fff"/>
+<text x="736" y="969.22" font-size="22" fill="#d97706" text-anchor="middle" font-weight="700">5</text>
+<text x="768" y="958.22" font-size="22" fill="#fff" text-anchor="start" font-weight="700">Re-classement XGBoost</text>
+<text x="768" y="982.22" font-size="14.5" fill="#e2e8f0" text-anchor="start">Trier les 100 candidats : 3 modèles</text>
+<text x="722" y="1026.22" font-size="13" fill="#d97706" text-anchor="start" font-weight="700">QUOI ?</text>
+<text x="722" y="1045.94" font-size="17.5" fill="#1e293b" text-anchor="start">Un XGBRanker (rank:pairwise, GPU) par type : clicks, carts et</text>
+<text x="722" y="1070.79" font-size="17.5" fill="#1e293b" text-anchor="start">orders ont des comportements différents.</text>
+<text x="722" y="1103.6399999999999" font-size="13" fill="#d97706" text-anchor="start" font-weight="700">COMMENT ?</text>
+<text x="722" y="1123.36" font-size="17.5" fill="#1e293b" text-anchor="start">Entraînement sur 120 000 sessions, validation sur 30 000, 25 %</text>
+<text x="722" y="1148.2099999999998" font-size="17.5" fill="#1e293b" text-anchor="start">des négatifs conservés. Arrêt précoce sur NDCG@20 (136, 206 et</text>
+<text x="722" y="1173.0599999999997" font-size="17.5" fill="#1e293b" text-anchor="start">41 arbres).</text>
+<text x="722" y="1205.9099999999996" font-size="13" fill="#d97706" text-anchor="start" font-weight="700">POURQUOI ?</text>
+<text x="722" y="1225.6299999999997" font-size="17.5" fill="#1e293b" text-anchor="start">Le ranker apprend à combiner les sources et les signaux mieux</text>
+<text x="722" y="1250.4799999999996" font-size="17.5" fill="#1e293b" text-anchor="start">qu'un score fixe. Résultat par type, Revisit → XGBoost : clicks</text>
+<text x="722" y="1275.3299999999995" font-size="17.5" fill="#1e293b" text-anchor="start">0,329 → 0,508 · carts 0,312 → 0,411 · orders 0,586 → 0,652.</text>
+<rect x="716" y="1533.68" width="568" height="40.01" rx="10" fill="#d97706" fill-opacity="0.10"/>
+<text x="730" y="1557.68" font-size="15.5" fill="#0f172a" text-anchor="start" font-weight="700">Clé : +0,087 de score pondéré (0,478 → 0,566), soit +18 %</text>
+<line x1="1304" y1="1255.955" x2="1356" y2="1255.955" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+<rect x="1360" y="922.22" width="600" height="667.47" rx="16" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M1360,938.22 a16,16 0 0 1 16,-16 h568 a16,16 0 0 1 16,16 v64 h-600 z" fill="#dc2626"/>
+<circle cx="1396" cy="962.22" r="20" fill="#fff"/>
+<text x="1396" y="969.22" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="700">6</text>
+<text x="1428" y="958.22" font-size="22" fill="#fff" text-anchor="start" font-weight="700">Inférence &amp; soumission</text>
+<text x="1428" y="982.22" font-size="14.5" fill="#e2e8f0" text-anchor="start">Prédire les 1 671 803 sessions du test</text>
+<text x="1382" y="1026.22" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700">QUOI ?</text>
+<text x="1382" y="1045.94" font-size="17.5" fill="#1e293b" text-anchor="start">Les matrices de co-visite et la popularité sont reconstruites</text>
+<text x="1382" y="1070.79" font-size="17.5" fill="#1e293b" text-anchor="start">sur train + test (plus de données pour les voisins).</text>
+<text x="1382" y="1103.6399999999999" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700">COMMENT ?</text>
+<text x="1382" y="1123.36" font-size="17.5" fill="#1e293b" text-anchor="start">Candidats + variables + ranker par blocs de 20 000 sessions.</text>
+<text x="1382" y="1148.2099999999998" font-size="17.5" fill="#1e293b" text-anchor="start">Top-20 par type, complété par les produits populaires si moins</text>
+<text x="1382" y="1173.0599999999997" font-size="17.5" fill="#1e293b" text-anchor="start">de 20.</text>
+<text x="1382" y="1205.9099999999996" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700">CONTRÔLES</text>
+<text x="1382" y="1225.6299999999997" font-size="17.5" fill="#1e293b" text-anchor="start">3 × 1 671 803 = 5 015 409 lignes ; mêmes clés que</text>
+<text x="1382" y="1250.4799999999996" font-size="17.5" fill="#1e293b" text-anchor="start">sample_submission ; aucune étiquette manquante ; 20 produits</text>
+<text x="1382" y="1275.3299999999995" font-size="17.5" fill="#1e293b" text-anchor="start">par ligne.</text>
+<rect x="1376" y="1533.68" width="568" height="40.01" rx="10" fill="#dc2626" fill-opacity="0.10"/>
+<text x="1390" y="1557.68" font-size="15.5" fill="#0f172a" text-anchor="start" font-weight="700">Clé : Kaggle public 0,57861 · privé 0,57816</text>
+<path d="M1660.0,866.22 V892.22 H340.0 V916.22" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+<rect x="40" y="1629.69" width="1100" height="380" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="66" y="1669.69" font-size="23" fill="#0f172a" text-anchor="start" font-weight="700">Résultats – Recall@20 pondéré</text>
+<text x="66" y="1721.69" font-size="16" fill="#1e293b" text-anchor="start">Popularité (validation)</text>
+<rect x="340" y="1699.69" width="8" height="32" rx="5" fill="#94a3b8"/>
+<text x="359.68" y="1722.69" font-size="17" fill="#0f172a" text-anchor="start" font-weight="700">0.0072</text>
+<text x="66" y="1773.69" font-size="16" fill="#1e293b" text-anchor="start">Revisit pondéré (validation)</text>
+<rect x="340" y="1751.69" width="510" height="32" rx="5" fill="#60a5fa"/>
+<text x="862.08" y="1774.69" font-size="17" fill="#0f172a" text-anchor="start" font-weight="700">0.4782</text>
+<text x="66" y="1825.69" font-size="16" fill="#1e293b" text-anchor="start">XGBoost Ranker (validation)</text>
+<rect x="340" y="1803.69" width="603" height="32" rx="5" fill="#2563eb"/>
+<text x="955.2" y="1826.69" font-size="17" fill="#0f172a" text-anchor="start" font-weight="700">0.5655</text>
+<text x="66" y="1877.69" font-size="16" fill="#1e293b" text-anchor="start">Kaggle – score public</text>
+<rect x="340" y="1855.69" width="617" height="32" rx="5" fill="#059669"/>
+<text x="969.184" y="1878.69" font-size="17" fill="#0f172a" text-anchor="start" font-weight="700">0.57861</text>
+<text x="66" y="1929.69" font-size="16" fill="#1e293b" text-anchor="start">Kaggle – score privé</text>
+<rect x="340" y="1907.69" width="617" height="32" rx="5" fill="#047857"/>
+<text x="968.7040000000001" y="1930.69" font-size="17" fill="#0f172a" text-anchor="start" font-weight="700">0.57816</text>
+<text x="66" y="1987.69" font-size="13.5" fill="#64748b" text-anchor="start">Validation sur 30 000 sessions (Popularité : 150 000). Soumission Kaggle faite après la date limite.</text>
+<rect x="1180" y="1629.69" width="780" height="380" rx="16" fill="#0f172a"/>
+<text x="1206" y="1669.69" font-size="23" fill="#fff" text-anchor="start" font-weight="700">À retenir</text>
+<circle cx="1214" cy="1698.69" r="4" fill="#38bdf8"/>
+<text x="1232" y="1703.69" font-size="16.5" fill="#e2e8f0" text-anchor="start">Le comportement de la session est le signal principal : Revisit seul donne déjà</text>
+<text x="1232" y="1727.1200000000001" font-size="16.5" fill="#e2e8f0" text-anchor="start">0,478.</text>
+<circle cx="1214" cy="1757.5500000000002" r="4" fill="#38bdf8"/>
+<text x="1232" y="1762.5500000000002" font-size="16.5" fill="#e2e8f0" text-anchor="start">Le re-classement apporte le gain décisif : +0,087, surtout sur les clicks (0,329 →</text>
+<text x="1232" y="1785.9800000000002" font-size="16.5" fill="#e2e8f0" text-anchor="start">0,508).</text>
+<circle cx="1214" cy="1816.4100000000003" r="4" fill="#38bdf8"/>
+<text x="1232" y="1821.4100000000003" font-size="16.5" fill="#e2e8f0" text-anchor="start">Les variables d'interaction et de produit comptent le plus (ablation : −0,010 et</text>
+<text x="1232" y="1844.8400000000004" font-size="16.5" fill="#e2e8f0" text-anchor="start">−0,006).</text>
+<circle cx="1214" cy="1875.2700000000004" r="4" fill="#38bdf8"/>
+<text x="1232" y="1880.2700000000004" font-size="16.5" fill="#e2e8f0" text-anchor="start">La validation temporelle (7 derniers jours) donne un score local fidèle au score</text>
+<text x="1232" y="1903.7000000000005" font-size="16.5" fill="#e2e8f0" text-anchor="start">Kaggle.</text>
+</svg>

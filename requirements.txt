@@ -1,0 +1,8 @@
+numpy
+pandas
+pyarrow
+orjson
+psutil
+gensim
+xgboost>=2.0
+cupy-cuda12x   # GPU (voisins Word2Vec) – optionnel hors Kaggle
