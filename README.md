@@ -96,8 +96,7 @@ Les données brutes, les fichiers `.npy`/`.parquet` intermédiaires et `submissi
 
 ## Auteur
 
-*Nom Prénom* – Université Sidi Mohamed Ben Abdellah, FSDM, Fès  
-Réalisé dans le cadre du cours de M. El Habib Nfaoui.
+*EDAHMANI Ayoub* – Université Sidi Mohamed Ben Abdellah, FSDM, Fès  
 
 ## Référence
 
