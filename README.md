@@ -108,7 +108,3 @@ Les données brutes, les fichiers `.npy` / `.parquet` intermédiaires et `submis
 ## Auteur
 
 *EDAHMANI Ayoub* – Université Sidi Mohamed Ben Abdellah, FSDM, Fès.
-
-## Référence
-
-Wand A., Normann P., Baumeister S., Wilm T., Reade W., Demkin M. *OTTO – Multi-Objective Recommender System*. Kaggle, 2022.
