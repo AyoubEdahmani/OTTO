@@ -2,6 +2,12 @@
 
 Prédiction des **clicks**, **ajouts au panier (carts)** et **commandes (orders)** à partir des événements précédents d'une session e-commerce (compétition Kaggle [OTTO – Multi-Objective Recommender System](https://www.kaggle.com/competitions/otto-recommender-system)).
 
+## 🎥 Vidéo de présentation du projet
+
+[▶️ Regarder la vidéo explicative du projet OTTO](https://drive.google.com/file/d/12_nnmTfrEdMisufgLv2-QZsSQsfAzNSV/view?usp=drive_link)
+
+Cette vidéo présente le fonctionnement du système de recommandation, les différentes étapes du pipeline, les modèles utilisés ainsi que les résultats obtenus.
+
 ![Graphical abstract](assets/graphical_abstract.png)
 
 ## Pipeline détaillé
@@ -35,16 +41,21 @@ Le score local (0,5655) est cohérent avec le score Kaggle (0,578), ce qui valid
 Pipeline en deux étapes classique pour la recommandation : **génération de candidats → re-classement**.
 
 1. **Données** : conversion `train.jsonl` (12,9 M sessions, 216,7 M événements) et `test.jsonl` en Parquet (`int32`, timestamps en secondes) pour réduire la mémoire.
+
 2. **Validation locale** : 150 000 sessions tirées dans les 7 derniers jours du train ; chaque session est coupée à une position aléatoire (partie « entrée » / partie « cible »). L'historique d'avant la coupure globale sert à construire les modèles, ce qui évite les fuites temporelles.
+
 3. **Génération de candidats** (6 sources) :
    - *Revisit* : produits déjà vus dans la session ;
    - *Co-visitation* « temps » (poids croissant avec la date), « type » (poids par type d'événement), « achats » (carts/orders, fenêtre 14 jours) ;
-   - *Word2Vec* (32 dimensions, skip-gram) avec voisins calculés sur GPU (cupy) ;
+   - *Word2Vec* (32 dimensions, skip-gram) avec voisins calculés sur GPU (CuPy) ;
    - *Popularité* en complément.
 
    Fusion en **100 candidats par session** (recall des candidats : 0,60 clicks / 0,51 carts / 0,73 orders).
+
 4. **Feature engineering** : 27 variables – session (6), produit et taux de conversion (6), interaction session×produit (4), rang par source (6), scores des sources (5).
+
 5. **Ranking** : 3 `XGBRanker` (`rank:pairwise`, GPU), un par type, avec arrêt précoce sur NDCG@20. Entraînement sur 120 000 sessions, validation sur 30 000, sous-échantillonnage des négatifs (25 %).
+
 6. **Inférence** : matrices de co-visitation et popularité reconstruites sur **train + test**, puis prédiction du Top-20 pour chaque session et chaque type.
 
 ## Étude d'ablation
@@ -62,7 +73,7 @@ Les features d'interaction et de produit sont les plus utiles. Retirer une sourc
 
 ## Structure du dépôt
 
-```
+```text
 .
 ├── README.md
 ├── requirements.txt
@@ -86,7 +97,7 @@ Les features d'interaction et de produit sont les plus utiles. Retirer une sourc
 3. Exécuter les cellules dans l'ordre. **Durée totale ≈ 11 h 30** (co-visitation sur 14,5 M de sessions : environ 2,6 h au total, Word2Vec ≈ 21 min, inférence test ≈ 76 min).
 4. Le fichier `submission.csv` (≈ 820 Mo) est généré dans `/kaggle/working/`.
 
-Les données brutes, les fichiers `.npy`/`.parquet` intermédiaires et `submission.csv` ne sont pas versionnés (voir `.gitignore`).
+Les données brutes, les fichiers `.npy` / `.parquet` intermédiaires et `submission.csv` ne sont pas versionnés (voir `.gitignore`).
 
 ## Limites et pistes d'amélioration
 
@@ -96,7 +107,7 @@ Les données brutes, les fichiers `.npy`/`.parquet` intermédiaires et `submissi
 
 ## Auteur
 
-*EDAHMANI Ayoub* – Université Sidi Mohamed Ben Abdellah, FSDM, Fès  
+*EDAHMANI Ayoub* – Université Sidi Mohamed Ben Abdellah, FSDM, Fès.
 
 ## Référence
 
